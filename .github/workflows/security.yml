@@ -84,7 +84,7 @@ jobs:
           bandit -r app.py seed.py -f txt -o bandit.txt || true
       - name: Upload SARIF ke Code Scanning
         if: vars.CODE_SCANNING_ENABLED == 'true' # butuh repo publik / GitHub Advanced Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: bandit.sarif
           category: bandit
@@ -109,14 +109,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: python
           queries: security-and-quality
       - name: Autobuild
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@v4
       - name: Analyze
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
 
   # -------------------------------------------------------------------------
   # 4. SCA - audit dependensi Python
