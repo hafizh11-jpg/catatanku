@@ -1,0 +1,6 @@
+===== 2. IDOR - budi membaca catatan privat admin (id=1) =====
+Server staging: 10.10.10.5
+User: deploy
+Password: Sup3rS3cret!
+</div>
+<p>

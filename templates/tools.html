@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Tools{% endblock %}
+{% block content %}
+<h1>Tools Internal</h1>
+
+<section class="card">
+  <h2>Ping host</h2>
+  <form action="{{ url_for('tools_ping') }}" method="get">
+    <input name="host" value="127.0.0.1">
+    <button type="submit">Ping</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Ambil URL</h2>
+  <form action="{{ url_for('tools_fetch') }}" method="get">
+    <input name="url" value="http://example.com" size="50">
+    <button type="submit">Fetch</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Sapaan</h2>
+  <form action="{{ url_for('tools_greet') }}" method="get">
+    <input name="name" value="Hafizh">
+    <button type="submit">Sapa</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Import data (pickle, base64)</h2>
+  <form action="{{ url_for('tools_import') }}" method="post">
+    <textarea name="payload" rows="4" placeholder="gASV..."></textarea>
+    <button type="submit">Import</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Import YAML</h2>
+  <form action="{{ url_for('tools_yaml') }}" method="post">
+    <textarea name="yaml" rows="4" placeholder="nama: Hafizh"></textarea>
+    <button type="submit">Load YAML</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+===== 9. Data user & hash password tanpa autentikasi =====
+[
+  {
+    "id": 1,
+    "is_admin": 1,
+    "password": "0192023a7bbd73250516f069df18b500",
+    "username": "admin"
+  },
+  {
+    "id": 2,
+    "is_admin": 0,
+    "password": "482c811da5d5b4bc6d497ffa98491e38",
+    "username": "budi"
+  },
+  {
+    "id": 3,
+    "is_admin": 0,
+    "password": "3fc0a7acf087f549ac2b266baf94b8b1",
+    "username": "siti"
+  }
+]

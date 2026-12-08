@@ -1,0 +1,8 @@
+# Salin menjadi terraform.tfvars lalu sesuaikan.
+project_id      = "kamcloud-230511096"
+region          = "asia-southeast2"
+app_name        = "catatanku"
+github_repo     = "hafizh11-jpg/catatanku"
+container_image = "asia-southeast2-docker.pkg.dev/kamcloud-230511096/catatanku/catatanku:latest"
+domain_name     = "" # isi bila sudah punya domain untuk HTTPS
+environment     = "staging"

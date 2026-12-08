@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CatatanKu{% endblock %} - CatatanKu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="vuln-banner">
+    ⚠️ APLIKASI STAGING INI SENGAJA DIBUAT RENTAN UNTUK PELATIHAN KEAMANAN. JANGAN DIPAKAI DI PRODUKSI.
+  </div>
+  <header>
+    <a class="brand" href="/">📝 CatatanKu</a>
+    <nav>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('notes') }}">Catatan</a>
+        <a href="{{ url_for('upload') }}">Upload</a>
+        <a href="{{ url_for('tools') }}">Tools</a>
+        <a href="{{ url_for('admin') }}">Admin</a>
+        <span class="user">👤 {{ session.get('username') }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    CatatanKu &middot; Aplikasi latihan keamanan &middot; Flask + SQLite
+  </footer>
+</body>
+</html>

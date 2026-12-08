@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Catatan{% endblock %}
+{% block content %}
+<h1>Catatan Saya</h1>
+<form method="get" class="search">
+  <input name="q" value="{{ q|safe }}" placeholder="Cari catatan...">
+  <button type="submit">Cari</button>
+</form>
+{% if q %}<p>Hasil pencarian untuk: <strong>{{ q|safe }}</strong></p>{% endif %}
+<p><a class="button" href="{{ url_for('note_new') }}">+ Catatan Baru</a></p>
+<table>
+  <tr><th>ID</th><th>Judul</th><th>Pemilik</th><th>Aksi</th></tr>
+  {% for note in notes %}
+  <tr>
+    <td>{{ note['id'] }}</td>
+    <td><a href="{{ url_for('note_detail', note_id=note['id']) }}">{{ note['title'] }}</a></td>
+    <td>{{ note['owner_id'] }}</td>
+    <td>
+      <a href="{{ url_for('note_edit', note_id=note['id']) }}">Edit</a> |
+      <a href="{{ url_for('note_delete', note_id=note['id']) }}">Hapus</a>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Belum ada catatan.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

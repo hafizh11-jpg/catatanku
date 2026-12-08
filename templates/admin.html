@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Panel Admin</h1>
+<p class="hint">Halaman ini seharusnya hanya untuk admin.</p>
+
+<h2>Daftar User</h2>
+<table>
+  <tr><th>ID</th><th>Username</th><th>Password (hash)</th><th>Admin</th></tr>
+  {% for user in users %}
+  <tr>
+    <td>{{ user['id'] }}</td>
+    <td>{{ user['username'] }}</td>
+    <td><code>{{ user['password'] }}</code></td>
+    <td>{{ user['is_admin'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Semua Catatan</h2>
+<table>
+  <tr><th>ID</th><th>Pemilik</th><th>Judul</th><th>Privat</th></tr>
+  {% for note in notes %}
+  <tr>
+    <td>{{ note['id'] }}</td>
+    <td>{{ note['owner_id'] }}</td>
+    <td>{{ note['title'] }}</td>
+    <td>{{ note['is_private'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Backup direktori</h2>
+<form method="get">
+  <input name="dir" value="static" placeholder="Direktori yang di-backup">
+  <button type="submit">Backup</button>
+</form>
+{% if output %}<pre>{{ output }}</pre>{% endif %}
+{% endblock %}

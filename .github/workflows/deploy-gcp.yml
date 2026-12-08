@@ -1,0 +1,119 @@
+name: Deploy to GCP (Cloud Run)
+
+# Deploy hanya dari tag rilis / manual dispatch.
+# Autentikasi ke GCP memakai Workload Identity Federation (tanpa service account key).
+#
+# Secrets/variables yang dibutuhkan (atur di Settings > Secrets and variables > Actions):
+#   secrets.GCP_WORKLOAD_IDENTITY_PROVIDER : projects/<no>/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+#   secrets.GCP_SERVICE_ACCOUNT           : catatanku-gh-deployer@<project>.iam.gserviceaccount.com
+#   vars.GCP_PROJECT_ID, vars.GCP_REGION, vars.STAGING_URL
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+  id-token: write # wajib untuk OIDC / Workload Identity Federation
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  REGION: ${{ vars.GCP_REGION }}
+  SERVICE: catatanku
+  REPOSITORY: catatanku
+  IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/catatanku/catatanku:${{ github.sha }}
+
+jobs:
+  deploy:
+    name: Build, Push, Deploy Cloud Run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.environment || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud (WIF)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker untuk Artifact Registry
+        run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+
+      - name: Build & push image
+        run: |
+          docker build -f Containerfile -t "${IMAGE}" .
+          docker push "${IMAGE}"
+
+      - name: Deploy ke Cloud Run
+        run: |
+          gcloud run deploy "${SERVICE}" \
+            --image "${IMAGE}" \
+            --region "${REGION}" \
+            --platform managed \
+            --service-account "catatanku-runtime@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --ingress internal-and-cloud-load-balancing \
+            --allow-unauthenticated \
+            --port 5000 \
+            --cpu 1 --memory 512Mi \
+            --min-instances 0 --max-instances 3 \
+            --set-secrets "SECRET_KEY=flask-secret-key:latest" \
+            --quiet
+
+      - name: Smoke test staging
+        run: |
+          for i in $(seq 1 12); do
+            if curl -sf "${{ vars.STAGING_URL }}/login" > /dev/null; then
+              echo "Staging merespons dengan baik."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Staging tidak merespons." >&2
+          exit 1
+
+  dast-staging:
+    name: DAST - ZAP Full Scan (staging)
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZAP Full Scan
+        run: |
+          mkdir -p zap-out
+          docker run --rm -v "$PWD/zap-out:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-full-scan.py -t "${{ vars.STAGING_URL }}" \
+              -r zap-staging.html -J zap-staging.json -w zap-staging.md -I -m 20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-staging-report
+          path: zap-out/
+
+  post-deploy-notify:
+    name: Ringkasan Deploy
+    needs: [deploy, dast-staging]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ringkasan
+        run: |
+          echo "Deploy selesai untuk ${GITHUB_SHA}." >> "$GITHUB_STEP_SUMMARY"
+          echo "Status DAST: ${{ needs.dast-staging.result }}" >> "$GITHUB_STEP_SUMMARY"

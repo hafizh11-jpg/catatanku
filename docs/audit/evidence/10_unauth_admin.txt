@@ -1,0 +1,2 @@
+===== 10. Panel admin tanpa autentikasi =====
+GET /admin tanpa login -> HTTP 200

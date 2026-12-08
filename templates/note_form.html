@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if note %}Edit Catatan{% else %}Catatan Baru{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if note %}Edit Catatan #{{ note['id'] }}{% else %}Catatan Baru{% endif %}</h1>
+<form method="post">
+  <label>Judul <input name="title" value="{{ note['title'] if note else '' }}" required></label>
+  <label>Isi (mendukung HTML)
+    <textarea name="content" rows="10">{{ note['content'] if note else '' }}</textarea>
+  </label>
+  {% if not note %}
+  <label class="inline"><input type="checkbox" name="private"> Catatan privat</label>
+  {% endif %}
+  <button type="submit">Simpan</button>
+</form>
+{% endblock %}

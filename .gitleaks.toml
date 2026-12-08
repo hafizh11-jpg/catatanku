@@ -1,0 +1,15 @@
+# Allowlist untuk nilai dummy yang memang sengaja ditanam pada aplikasi latihan.
+# Jangan menyalin konfigurasi ini ke proyek nyata.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Kredensial dummy aplikasi latihan CatatanKu"
+regexes = [
+  '''secret123''',
+  '''Sup3rS3cret!''',
+  '''admin123''',
+  '''password123''',
+  '''qwerty123''',
+]

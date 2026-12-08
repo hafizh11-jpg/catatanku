@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ note['title'] }}{% endblock %}
+{% block content %}
+<h1>{{ note['title'] }}</h1>
+<p class="meta">Pemilik ID: {{ note['owner_id'] }} &middot; Dibuat: {{ note['created_at'] }}
+  {% if note['is_private'] %}<span class="badge">PRIVATE</span>{% endif %}</p>
+<div class="note-content">
+  {{ note['content']|safe }}
+</div>
+<p>
+  <a class="button" href="{{ url_for('note_edit', note_id=note['id']) }}">Edit</a>
+  <a class="button danger" href="{{ url_for('note_delete', note_id=note['id']) }}">Hapus</a>
+  <a href="{{ url_for('notes') }}">Kembali</a>
+</p>
+{% endblock %}

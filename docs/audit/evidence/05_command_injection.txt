@@ -1,0 +1,2 @@
+===== 5. OS Command Injection pada panel admin =====
+uid=1000(hafizhtux)

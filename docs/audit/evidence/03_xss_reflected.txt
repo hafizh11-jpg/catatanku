@@ -1,0 +1,2 @@
+===== 3. Reflected XSS pada parameter pencarian =====
+<script>alert(document.cookie)</script>

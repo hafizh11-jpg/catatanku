@@ -1,0 +1,29 @@
+version: 2
+
+updates:
+  # Dependensi Python
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      python-minor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # GitHub Actions (pin ke versi terbaru yang aman)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Base image container
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"

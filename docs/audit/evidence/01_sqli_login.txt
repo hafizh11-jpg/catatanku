@@ -1,0 +1,2 @@
+===== 1. SQL Injection - login bypass =====
+HTTP 302 -> Location: http://127.0.0.1:5000/notes

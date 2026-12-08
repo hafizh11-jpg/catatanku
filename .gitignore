@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+app.db
+.env
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+terraform.tfvars
+crash.log
+
+# Hasil scan (dibuat ulang oleh pipeline)
+zap/report*.html
+zap/report*.json
+zap/report*.md
+zap-out/
+scans/
+.sonar/
+.scannerwork/
+*.log

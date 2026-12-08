@@ -1,0 +1,11 @@
+.venv
+.git
+.github
+docs
+zap
+zap-out
+terraform
+app.db
+*.docx
+*.pptx
+Screenshot*.png
