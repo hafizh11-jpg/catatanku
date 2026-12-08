@@ -28,34 +28,33 @@ BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 AUDIT = os.path.join(BASE, "docs", "audit")
 OUT = os.path.join(BASE, "docs", "Laporan_Audit_Keamanan_CatatanKu.docx")
 
-NAVY = RGBColor(0x1F, 0x38, 0x64)
-BLUE = RGBColor(0x2E, 0x75, 0xB6)
-RED = RGBColor(0xC0, 0x00, 0x00)
-GRAY = RGBColor(0x59, 0x59, 0x59)
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+# Format wajib laporan: seluruh teks hitam, font Times New Roman.
+BLACK = RGBColor(0x00, 0x00, 0x00)
+TEXT_FONT = "Times New Roman"
 
+# Warna latar (bukan warna font) untuk penanda severity - dibuat muda agar teks hitam tetap terbaca.
 SEV_FILL = {
-    "BLOCKER": "7F1D1D",
-    "CRITICAL": "B91C1C",
-    "HIGH": "DC2626",
-    "MEDIUM": "EA580C",
-    "MAJOR": "EA580C",
-    "MINOR": "CA8A04",
-    "LOW": "EAB308",
-    "INFO": "6B7280",
-    "INFORMATIONAL": "6B7280",
-    "WARNING": "EA580C",
+    "BLOCKER": "F4CCCC",
+    "CRITICAL": "F4CCCC",
+    "HIGH": "F4CCCC",
+    "MEDIUM": "FCE5CD",
+    "MAJOR": "FCE5CD",
+    "MINOR": "FFF2CC",
+    "LOW": "FFF2CC",
+    "INFO": "E7E6E6",
+    "INFORMATIONAL": "E7E6E6",
+    "WARNING": "FCE5CD",
 }
 SEV_COLOR = {
-    "BLOCKER": WHITE,
-    "CRITICAL": WHITE,
-    "HIGH": WHITE,
-    "MEDIUM": WHITE,
-    "MAJOR": WHITE,
-    "MINOR": WHITE,
-    "LOW": RGBColor(0x42, 0x2A, 0x00),
-    "INFO": WHITE,
-    "INFORMATIONAL": WHITE,
+    "BLOCKER": BLACK,
+    "CRITICAL": BLACK,
+    "HIGH": BLACK,
+    "MEDIUM": BLACK,
+    "MAJOR": BLACK,
+    "MINOR": BLACK,
+    "LOW": BLACK,
+    "INFO": BLACK,
+    "INFORMATIONAL": BLACK,
 }
 
 
@@ -101,8 +100,8 @@ def add_table(doc, headers, rows, widths=None, severity_col=None, font_size=9, z
     cell_margins(table)
     hdr = table.rows[0].cells
     for i, header in enumerate(headers):
-        set_cell(hdr[i], header, bold=True, color=WHITE, size=font_size)
-        shade(hdr[i], "1F3864")
+        set_cell(hdr[i], header, bold=True, color=BLACK, size=font_size)
+        shade(hdr[i], "D9D9D9")
     for r_idx, row in enumerate(rows):
         cells = table.add_row().cells
         for c_idx, value in enumerate(row):
@@ -136,7 +135,7 @@ def add_code(doc, code, size=8.5):
     for line in code.strip("\n").split("\n"):
         paragraph = cell.paragraphs[0] if line == code.strip("\n").split("\n")[0] else cell.add_paragraph()
         run = paragraph.add_run(line)
-        run.font.name = "Consolas"
+        run.font.name = "Times New Roman"
         run.font.size = Pt(size)
         paragraph.paragraph_format.space_after = Pt(0)
         paragraph.paragraph_format.line_spacing = 1.0
@@ -184,7 +183,8 @@ def bullets(doc, items, style="List Bullet"):
 
 def h1(doc, text):
     heading = doc.add_heading(text, level=1)
-    heading.runs[0].font.color.rgb = NAVY
+    heading.runs[0].font.name = TEXT_FONT
+    heading.runs[0].font.color.rgb = BLACK
     heading.runs[0].font.size = Pt(16)
     heading.paragraph_format.space_before = Pt(18)
     heading.paragraph_format.space_after = Pt(8)
@@ -193,7 +193,8 @@ def h1(doc, text):
 
 def h2(doc, text):
     heading = doc.add_heading(text, level=2)
-    heading.runs[0].font.color.rgb = BLUE
+    heading.runs[0].font.name = TEXT_FONT
+    heading.runs[0].font.color.rgb = BLACK
     heading.runs[0].font.size = Pt(12.5)
     heading.paragraph_format.space_before = Pt(12)
     heading.paragraph_format.space_after = Pt(5)
@@ -202,7 +203,8 @@ def h2(doc, text):
 
 def h3(doc, text):
     heading = doc.add_heading(text, level=3)
-    heading.runs[0].font.color.rgb = NAVY
+    heading.runs[0].font.name = TEXT_FONT
+    heading.runs[0].font.color.rgb = BLACK
     heading.runs[0].font.size = Pt(11)
     heading.paragraph_format.space_before = Pt(9)
     heading.paragraph_format.space_after = Pt(4)
@@ -211,6 +213,8 @@ def h3(doc, text):
 
 def add_page_number(paragraph):
     run = paragraph.add_run()
+    run.font.name = TEXT_FONT
+    run.font.color.rgb = BLACK
     fld_begin = OxmlElement("w:fldChar")
     fld_begin.set(qn("w:fldCharType"), "begin")
     instr = OxmlElement("w:instrText")
@@ -275,57 +279,48 @@ section.left_margin = Cm(2.3)
 section.right_margin = Cm(2.3)
 
 style = doc.styles["Normal"]
-style.font.name = "Calibri"
-style.font.size = Pt(10.5)
+style.font.name = "Times New Roman"
+style.font.size = Pt(12)
+style.font.color.rgb = BLACK
 style.paragraph_format.line_spacing = 1.15
 style.paragraph_format.space_after = Pt(6)
 
 for name in ("List Bullet", "List Number"):
-    doc.styles[name].font.name = "Calibri"
-    doc.styles[name].font.size = Pt(10.5)
+    doc.styles[name].font.name = "Times New Roman"
+    doc.styles[name].font.size = Pt(12)
 
 # Footer
 footer = section.footer
 footer_p = footer.paragraphs[0]
 footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 run = footer_p.add_run("Laporan Audit Keamanan CatatanKu  |  Hafizh Muhammad Hikmatiar  |  Halaman ")
+run.font.name = TEXT_FONT
 run.font.size = Pt(8)
-run.font.color.rgb = GRAY
+run.font.color.rgb = BLACK
 add_page_number(footer_p)
 
 # Header
 header_p = section.header.paragraphs[0]
 header_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 run = header_p.add_run("Keamanan Aplikasi dan Cloud  -  Universitas Muhammadiyah Cirebon")
+run.font.name = TEXT_FONT
 run.font.size = Pt(8)
-run.font.color.rgb = GRAY
+run.font.color.rgb = BLACK
 
 # ===========================================================================
 # COVER
 # ===========================================================================
-cover = doc.add_table(rows=1, cols=1)
-cover.autofit = False
-cover.rows[0].cells[0].width = Cm(16.4)
-shade(cover.rows[0].cells[0], "1F3864")
-cell = cover.rows[0].cells[0]
-cell.text = ""
-p = cell.paragraphs[0]
-p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = p.add_run("LAPORAN AUDIT KEAMANAN APLIKASI WEB")
-r.bold = True
-r.font.size = Pt(11)
-r.font.color.rgb = WHITE
-p.paragraph_format.space_before = Pt(10)
-p.paragraph_format.space_after = Pt(10)
+para(doc, "LAPORAN AUDIT KEAMANAN APLIKASI WEB", bold=True, size=12, color=BLACK,
+     align=WD_ALIGN_PARAGRAPH.CENTER, space_after=24)
 
 doc.add_paragraph()
 doc.add_paragraph()
 
-para(doc, "Laporan Audit Keamanan", bold=True, size=30, color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
-para(doc, "Aplikasi Web CatatanKu", bold=True, size=30, color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=14)
+para(doc, "Laporan Audit Keamanan", bold=True, size=30, color=BLACK, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
+para(doc, "Aplikasi Web CatatanKu", bold=True, size=30, color=BLACK, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=14)
 para(doc, "Vulnerability Assessment dengan OWASP ZAP, SonarQube, Bandit, dan Pengujian Manual",
-     italic=True, size=12, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
-para(doc, "Tahap 1 - Keamanan Aplikasi dan Cloud", size=12, color=BLUE, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=40)
+     italic=True, size=12, color=BLACK, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
+para(doc, "Tahap 1 - Keamanan Aplikasi dan Cloud", size=12, color=BLACK, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=40)
 
 info = doc.add_table(rows=4, cols=2)
 info.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -342,9 +337,9 @@ for i, (label, value) in enumerate(info_data):
     info.rows[i].cells[1].width = Cm(9.5)
 
 doc.add_paragraph()
-para(doc, "Disusun pada: " + date.today().strftime("%d %B %Y"), size=10, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER)
+para(doc, "Disusun pada: " + date.today().strftime("%d %B %Y"), size=10, color=BLACK, align=WD_ALIGN_PARAGRAPH.CENTER)
 para(doc, "Target audit: CatatanKu (Flask + SQLite) - lingkungan staging lokal",
-     size=10, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER)
+     size=10, color=BLACK, align=WD_ALIGN_PARAGRAPH.CENTER)
 
 page_break(doc)
 
@@ -923,7 +918,7 @@ add_table(
 
 para(doc, "")
 para(doc, "Catatan etika: aplikasi target sengaja rentan dan seluruh pengujian dilakukan pada lingkungan milik sendiri dengan data dummy. "
-          "Tidak ada sistem pihak ketiga yang diuji.", italic=True, size=9, color=GRAY)
+          "Tidak ada sistem pihak ketiga yang diuji.", italic=True, size=9, color=BLACK)
 
 doc.save(OUT)
 print("Laporan tersimpan:", OUT)
