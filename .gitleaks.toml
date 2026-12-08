@@ -13,3 +13,7 @@ regexes = [
   '''password123''',
   '''qwerty123''',
 ]
+paths = [
+  # Artefak hasil scan berisi hash MD5 password demo dan UUID temuan.
+  '''docs/audit/''',
+]

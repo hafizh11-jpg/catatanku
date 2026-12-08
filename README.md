@@ -172,6 +172,14 @@ Workflow: [`.github/workflows/security.yml`](.github/workflows/security.yml)
 | `GCP_REGION` | variable | misal `asia-southeast2` |
 | `STAGING_URL` | variable | URL staging di belakang load balancer |
 | `TF_STATE_BUCKET` | variable | Bucket GCS untuk state Terraform |
+| `SONAR_ENABLED` | variable | `true` untuk menjalankan job SonarQube |
+| `CODE_SCANNING_ENABLED` | variable | `true` bila repo publik atau GitHub Advanced Security aktif (CodeQL/SARIF) |
+| `GCP_ENABLED` | variable | `true` setelah kredensial GCP dikonfigurasi |
+
+> Repo ini dibuat **private**. GitHub Code Scanning (CodeQL dan upload SARIF) hanya
+> gratis untuk repo publik atau dengan GitHub Advanced Security, sehingga job
+> tersebut dilewati secara default. Ubah visibility repo atau set
+> `CODE_SCANNING_ENABLED=true` bila fitur tersebut tersedia.
 
 ## Cloud Security Posture di GCP
 

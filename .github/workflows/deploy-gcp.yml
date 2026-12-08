@@ -37,20 +37,22 @@ env:
 jobs:
   deploy:
     name: Build, Push, Deploy Cloud Run
+    # Aktifkan dengan repository variable GCP_ENABLED=true setelah kredensial GCP siap.
+    if: vars.GCP_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: ${{ inputs.environment || 'staging' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Authenticate to Google Cloud (WIF)
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
       - name: Setup gcloud
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@v3
 
       - name: Configure Docker untuk Artifact Registry
         run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
@@ -79,7 +81,7 @@ jobs:
         run: |
           for i in $(seq 1 12); do
             if curl -sf "${{ vars.STAGING_URL }}/login" > /dev/null; then
-              echo "Staging merespons dengan baik."
+              echo "Staging merespons dengan baik (percobaan ke-$i)."
               exit 0
             fi
             sleep 10
@@ -93,7 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: ZAP Full Scan
         run: |
           mkdir -p zap-out
@@ -101,7 +103,7 @@ jobs:
             ghcr.io/zaproxy/zaproxy:stable \
             zap-full-scan.py -t "${{ vars.STAGING_URL }}" \
               -r zap-staging.html -J zap-staging.json -w zap-staging.md -I -m 20
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: zap-staging-report

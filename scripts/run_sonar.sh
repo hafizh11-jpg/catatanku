@@ -27,8 +27,8 @@ echo "Menunggu SonarQube di http://127.0.0.1:9000 ..."
 until curl -sf http://127.0.0.1:9000/api/system/status | grep -q '"status":"UP"'; do sleep 5; done
 
 if [ -z "${SONAR_TOKEN:-}" ]; then
-  echo "Buat token dulu (login admin/admin):"
-  echo "  curl -u admin:admin -X POST 'http://127.0.0.1:9000/api/user_tokens/generate?name=scan'"
+  echo "Buat token dulu (login admin):"
+  echo "  curl -u \"admin:\${SONAR_ADMIN_PASSWORD}\" -X POST 'http://127.0.0.1:9000/api/user_tokens/generate?name=scan'"
   echo "lalu jalankan: SONAR_TOKEN=<token> $0"
   exit 0
 fi
