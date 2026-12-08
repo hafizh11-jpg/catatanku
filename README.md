@@ -176,10 +176,10 @@ Workflow: [`.github/workflows/security.yml`](.github/workflows/security.yml)
 | `CODE_SCANNING_ENABLED` | variable | `true` bila repo publik atau GitHub Advanced Security aktif (CodeQL/SARIF) |
 | `GCP_ENABLED` | variable | `true` setelah kredensial GCP dikonfigurasi |
 
-> Repo ini dibuat **private**. GitHub Code Scanning (CodeQL dan upload SARIF) hanya
-> gratis untuk repo publik atau dengan GitHub Advanced Security, sehingga job
-> tersebut dilewati secara default. Ubah visibility repo atau set
-> `CODE_SCANNING_ENABLED=true` bila fitur tersebut tersedia.
+> Repo ini kini **public**, sehingga GitHub Code Scanning (CodeQL dan upload SARIF) tersedia gratis. Bila repo dijadikan private kembali,
+> fitur tersebut butuh GitHub Advanced Security, sehingga job
+> tersebut dilewati secara default. Set
+> `CODE_SCANNING_ENABLED=true` (lalu jalankan ulang pipeline) untuk mengaktifkannya.
 
 ## Cloud Security Posture di GCP
 
